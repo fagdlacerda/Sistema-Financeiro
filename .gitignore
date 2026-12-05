@@ -1,0 +1,44 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Backups e dumps do banco (nunca no Git)
+*.sql
+*.sql.gz
+*.dump
+backups/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Ferramentas locais
+.claude/settings.local.json
+.netlify/
+
+# Python (empacotamento)
+*.egg-info/
+build/
