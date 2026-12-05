@@ -27,7 +27,20 @@ Backend Python + FastAPI, SQLAlchemy, Alembic, Pydantic, `uv`, `ruff`, `pytest`.
 
 ## Comandos
 
-> Preencher durante a fatia 0.
+Backend (rodar dentro de `backend/`):
+
+| Para... | Comando |
+| --- | --- |
+| Instalar as dependências | `uv sync` |
+| Rodar a API (recarrega ao salvar) | `uv run uvicorn app.main:app --reload` |
+| Rodar os testes | `uv run pytest` |
+| Verificar o lint | `uv run ruff check .` |
+| Formatar o código | `uv run ruff format .` |
+| Adicionar uma dependência | `uv add <pacote>` (só de desenvolvimento: `uv add --dev <pacote>`) |
+
+Com a API rodando, a documentação interativa fica em `http://localhost:8000/docs`.
+
+> Frontend e Docker: preencher nas tarefas 0.4 e 0.6.
 
 ## Regras que nunca podem ser quebradas
 

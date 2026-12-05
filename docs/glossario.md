@@ -93,6 +93,14 @@
 | **PaaS** | *Platform as a Service.* Plataforma que roda seu código sem você cuidar do servidor. Render e Netlify são exemplos. |
 | **Render** | Serviço que hospeda o backend. |
 | **Supabase** | Serviço que hospeda o banco PostgreSQL. |
+| **uv** | Ferramenta que gerencia o projeto Python: instala a versão certa do Python, cria o ambiente virtual e instala as bibliotecas. |
+| **Ambiente virtual (`.venv`)** | Uma pasta com as bibliotecas só deste projeto, isolada do resto da máquina. Não vai para o Git: cada máquina recria a sua com `uv sync`. |
+| **Dependência** | Uma biblioteca de terceiros que o projeto usa, como o FastAPI. As de desenvolvimento (pytest, ruff) não vão para produção. |
+| **Lockfile (`uv.lock`)** | Arquivo que registra a versão exata de cada dependência. Garante que a sua máquina, o CI e o servidor instalem exatamente as mesmas versões. Vai para o Git. |
+| **`pyproject.toml`** | O arquivo de configuração do projeto Python: nome, versão do Python, dependências e configuração das ferramentas (ruff, pytest). |
+| **Uvicorn (servidor ASGI)** | O programa que fica escutando uma porta da máquina, recebe os pedidos HTTP e os entrega ao FastAPI. O FastAPI decide *o que* responder; o Uvicorn cuida de *receber e entregar*. |
+| **Lint / formatador** | O lint (`ruff check`) lê o código procurando erros e más práticas sem executá-lo. O formatador (`ruff format`) arruma espaços e quebras de linha para o código ficar sempre com a mesma cara. |
+| **Teste automatizado** | Um pedaço de código que executa outro e confere se o resultado é o esperado. Roda em segundos e avisa quando uma mudança quebra algo que funcionava. |
 | **VPS** | Servidor virtual alugado, em que você cuida de tudo. Foi descartado na ADR 0007. |
 
 ## Web e API
@@ -101,4 +109,6 @@
 | --- | --- |
 | **JSON** | Formato de texto usado para trocar dados entre frontend e backend. Exemplo: `{ "valor": "350.00" }`. |
 | **Métodos HTTP** | O "verbo" de cada pedido: `GET` (buscar), `POST` (criar), `PUT` (alterar por inteiro), `PATCH` (alterar uma parte), `DELETE` (excluir). |
+| **Router** | No FastAPI, um grupo de rotas de um mesmo assunto. Cada módulo tem o seu, e o `main.py` junta todos na aplicação. |
+| **Swagger / OpenAPI** | Documentação da API gerada automaticamente pelo FastAPI a partir do código. Fica em `/docs` e permite testar as rotas pelo navegador. |
 | **Códigos HTTP** | O número que vem na resposta e diz como foi: `200` ok, `201` criado, `401` não logado, `404` não existe, `409` conflito com uma regra, `422` dados inválidos. |
