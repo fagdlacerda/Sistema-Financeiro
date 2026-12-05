@@ -1,0 +1,28 @@
+[project]
+name = "draga-backend"
+version = "0.1.0"
+description = "API do sistema de controle financeiro da draga"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.2",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/W: estilo (pycodestyle) · F: erros reais (pyflakes) · I: ordem dos imports
+# B: armadilhas comuns (bugbear) · UP: sintaxe moderna do Python
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
